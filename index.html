@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUIDUI SMP — Новый сезон</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:linear-gradient(160deg,#061326,#102d4b,#07101e);
+}
+header{
+ text-align:center;
+ padding:65px 15px;
+ background:linear-gradient(135deg,#092747,#14618a);
+ border-bottom:2px solid #55d8ff;
+}
+header h1{font-size:48px;margin:0;color:#9beaff}
+header p{font-size:18px;color:#d8f5ff}
+section{
+ max-width:850px;
+ margin:25px auto;
+ padding:25px;
+ background:#10243acc;
+ border:1px solid #28618a;
+ border-radius:18px;
+}
+h2{color:#82ddff}
+.ip{
+ background:#071522;
+ padding:17px;
+ border-radius:12px;
+ text-align:center;
+ font-size:22px;
+ color:#8fffd4;
+ overflow-wrap:anywhere;
+}
+button{
+ background:#168ac0;
+ border:0;
+ padding:13px 22px;
+ color:white;
+ border-radius:10px;
+ font-size:16px;
+ cursor:pointer;
+}
+.member{
+ padding:12px;
+ margin:10px 0;
+ background:#0a1a2b;
+ border-radius:10px;
+}
+footer{text-align:center;padding:30px;color:#a9c9dc}
+.snow{position:fixed;top:-10px;color:white;
+ animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>❄ DUIDUI SMP ❄</h1>
+ <p>НОВЫЙ ГОД — НОВЫЙ СЕЗОН!</p>
+ <h2>🎄 НОВОГОДНИЙ ВАЙП 🎄</h2>
+ <p>Начни новую историю вместе с нами!</p>
+</header>
+
+<section>
+ <h2>🌍 О нашем сервере</h2>
+ <p>
+ DUIDUI SMP — сервер Minecraft в режиме SMP.
+ Здесь ты можешь строить собственные дома,
+ исследовать мир, создавать города и играть
+ вместе с друзьями.
+ </p>
+ <p>Впереди новый сезон, новые приключения
+ и новогодняя атмосфера!</p>
+</section>
+
+<section>
+ <h2>🎅 Новогодний вайп</h2>
+ <p>
+ Старый сезон уходит в историю.
+ Начинается новая глава DUIDUI SMP!
+ </p>
+ <p>
+ Новые постройки, новые знакомства,
+ совместное выживание и зимнее настроение.
+ </p>
+ <h2>❄ С новым сезоном!</h2>
+</section>
+
+<section>
+ <h2>👑 Команда сервера</h2>
+ <div class="member">👑 Владелец: <b>turikbaaay</b></div>
+ <div class="member">🏗️ Строитель: <b>navirs</b></div>
+</section>
+
+<section>
+ <h2>⚙ Информация</h2>
+ <p>Режим: SMP — выживание</p>
+ <p>Версии: Minecraft 1.21.4–26.2</p>
+ <p>Платформа: Minecraft Java</p>
+</section>
+
+<section>
+ <h2>🔗 Как зайти?</h2>
+ <p>IP сервера:</p>
+ <div class="ip" id="server">duidui.aternos.me</div>
+ <p style="text-align:center">
+ <button onclick="navigator.clipboard.writeText('duidui.aternos.me').then(()=>alert('IP скопирован!'))">
+ 📋 Скопировать IP
+ </button>
+ </p>
+</section>
+
+<footer>
+ ❄ DUIDUI SMP © 2026 ❄
+ <p>Создаём историю вместе!</p>
+</footer>
+
+<script>
+for(let i=0;i<35;i++){
+ let s=document.createElement('div');
+ s.className='snow';
+ s.textContent='❄';
+ s.style.left=Math.random()*100+'%';
+ s.style.animationDuration=(5+Math.random()*9)+'s';
+ s.style.animationDelay=Math.random()*-10+'s';
+ s.style.fontSize=(10+Math.random()*15)+'px';
+ document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
+
+
