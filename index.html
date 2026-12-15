@@ -247,14 +247,51 @@ function nextQuestion(){
 }
 
 function sendApplication(){
- let reason=document.getElementById("reason").value.trim();
- let exp=document.getElementById("experience").value.trim();
- if(reason.length<20||exp.length<10)return alert("Напиши более подробную причину и опыт.");
- let apps=JSON.parse(localStorage.applications||"[]");
- apps.push({user:currentUser,role:document.getElementById("role").value,reason,experience:exp,date:new Date().toLocaleString()});
- localStorage.applications=JSON.stringify(apps);
- document.getElementById("applicationStatus").textContent="Заявка сохранена на этом устройстве. Спасибо!";
+
+async function sendApplication(){
+ let reason = document.getElementById("reason").value.trim();
+ let exp = document.getElementById("experience").value.trim();
+ let role = document.getElementById("role").value;
+
+ if(reason.length < 20 || exp.length < 10){
+   return alert("Напиши подробнее о причине и своём опыте.");
+ }
+
+ const button = document.querySelector("#application button");
+
+ button.disabled = true;
+ button.textContent = "ОТПРАВКА...";
+
+ try {
+   const response = await fetch(
+     "https://duidui-smp.onrender.com/api/application",
+     {
+       method: "POST",
+       headers: {"Content-Type": "application/json"},
+       body: JSON.stringify({
+         username: currentUser,
+         role: role,
+         score: score,
+         reason: reason,
+         experience: exp
+       })
+     }
+   );
+
+   const result = await response.json();
+
+   if(!response.ok || !result.ok){
+     throw new Error("Ошибка отправки");
+   }
+
+   document.getElementById("applicationStatus").textContent =
+     "❄ Заявка отправлена владельцу в Telegram!";
+
+   button.textContent = "ОТПРАВЛЕНО";
+
+ } catch(error) {
+   alert("Не удалось отправить заявку. Попробуй позже.");
+   button.disabled = false;
+   button.textContent = "ОТПРАВИТЬ ЗАЯВКУ";
+ }
 }
-</script>
-</body>
-</html>
