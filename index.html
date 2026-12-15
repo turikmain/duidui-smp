@@ -8,106 +8,189 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;
+ margin:0;padding:20px;min-height:100vh;
  font-family:Arial,sans-serif;color:white;
- background:linear-gradient(145deg,#07152d,#18264d,#39265c);
- overflow-x:hidden;
+ background:linear-gradient(145deg,#07152c,#142d52,#263b69);
+ display:flex;justify-content:center;align-items:center;
 }
-.snow{position:fixed;top:-20px;color:white;
- animation:fall 7s linear infinite;pointer-events:none}
-@keyframes fall{to{transform:translateY(110vh)}}
-main{width:90%;max-width:420px;margin:65px auto;text-align:center}
-h1{font-size:38px;color:#a9eaff;text-shadow:0 0 20px #54baff}
-.card{background:#ffffff12;border:1px solid #ffffff35;
- border-radius:22px;padding:25px;backdrop-filter:blur(12px)}
-input,select,button{
- width:100%;padding:14px;margin:8px 0;
- border:0;border-radius:12px;font-size:15px
+.card{
+ width:100%;max-width:440px;padding:25px;
+ background:#0b1830eF;border:1px solid #527db5;
+ border-radius:20px;box-shadow:0 0 30px #0008;
 }
-input,select{background:#eaf5ff;color:#15213b}
-button{background:linear-gradient(90deg,#39bfff,#8872ff);
- color:white;font-weight:bold;cursor:pointer}
-a{color:#9ce4ff;cursor:pointer}
+h1{text-align:center;color:#9bdcff}
+h2{text-align:center}
+p{text-align:center;color:#c6d9f5}
+input,select,textarea{
+ width:100%;padding:13px;margin:8px 0;
+ border-radius:10px;border:1px solid #668bb9;
+ background:#142746;color:white;font-size:16px;
+}
+button{
+ width:100%;padding:13px;margin-top:10px;
+ border:0;border-radius:10px;background:#398bd1;
+ color:white;font-size:16px;font-weight:bold;
+}
+button:active{transform:scale(.98)}
+.link{color:#80caff;text-align:center;display:block;margin-top:15px}
+.question{padding:13px;margin:12px 0;background:#142746;border-radius:12px}
+.question label{display:block;padding:7px;cursor:pointer}
 .hidden{display:none}
-.small{color:#c8d7f5;font-size:13px}
+.small{font-size:13px;color:#a9bdd8}
 </style>
 </head>
 <body>
-<main>
+<div class="card">
 <h1>❄ DUIDUI SMP ❄</h1>
-<p class="small">Добро пожаловать в зимний мир!</p>
+<p>Заявки в команду сервера</p>
 
-<div class="card" id="login">
-<h2>Вход</h2>
-<input id="loginNick" placeholder="Ник Minecraft">
-<input id="loginPass" type="password" placeholder="Пароль сайта">
-<button onclick="loginUser()">ВОЙТИ</button>
-<p>Нет аккаунта? <a onclick="show('register')">Регистрация</a></p>
+<section id="auth">
+ <h2>Вход</h2>
+ <input id="nick" placeholder="Твой Minecraft ник">
+ <input id="pass" type="password" placeholder="Пароль для сайта">
+ <button onclick="login()">Войти</button>
+ <span class="link" onclick="showRegister()">Регистрация</span>
+</section>
+
+<section id="register" class="hidden">
+ <h2>Регистрация</h2>
+ <input id="newNick" placeholder="Придумай ник">
+ <input id="newPass" type="password" placeholder="Придумай пароль">
+ <button onclick="register()">Создать аккаунт</button>
+ <span class="link" onclick="showAuth()">Назад ко входу</span>
+</section>
+
+<section id="test" class="hidden">
+ <h2>Тест правил</h2>
+ <p>Ответь на 20 вопросов. Нужно минимум 18 правильных ответов.</p>
+ <div id="questions"></div>
+ <button onclick="checkTest()">Завершить тест</button>
+ <p id="result"></p>
+</section>
+
+<section id="application" class="hidden">
+ <h2>Подача заявки</h2>
+ <p>Тест пройден! Теперь заполни заявку.</p>
+ <input id="appNick" placeholder="Твой ник" readonly>
+ <select id="role">
+  <option value="Администратор">Администратор</option>
+  <option value="Модератор">Модератор</option>
+ </select>
+ <textarea id="reason" rows="5" placeholder="Почему мы должны выбрать тебя?"></textarea>
+ <button onclick="sendApplication()">Подать заявку</button>
+ <p id="sent"></p>
+</section>
+
+<section id="done" class="hidden">
+ <h2>Заявка отправлена!</h2>
+ <p>Спасибо за интерес к DUIDUI SMP.</p>
+ <button onclick="logout()">Выйти</button>
+</section>
 </div>
 
-<div class="card hidden" id="register">
-<h2>Регистрация</h2>
-<input id="regNick" placeholder="Ник Minecraft">
-<input id="regPass" type="password" placeholder="Придумай пароль сайта">
-<button onclick="registerUser()">СОЗДАТЬ АККАУНТ</button>
-<p><a onclick="show('login')">Назад ко входу</a></p>
-</div>
-
-<div class="card hidden" id="application">
-<h2>Заявка в команду</h2>
-<p id="welcome"></p>
-<select id="role">
-<option>Администратор</option>
-<option>Модератор</option>
-</select>
-<textarea id="reason" placeholder="Почему мы должны выбрать тебя?" style="width:100%;height:100px;border-radius:12px;padding:12px"></textarea>
-<button onclick="sendApplication()">ОТПРАВИТЬ ЗАЯВКУ</button>
-<button onclick="logout()">ВЫЙТИ</button>
-<p id="result"></p>
-</div>
-</main>
 <script>
+const questions = [
+["На спавне запрещено драться. Что ты будешь делать?",["Начну бой","Не буду драться","Позову друзей драться"],1],
+["Игрок вызывает тебя на дуэль прямо на спавне.",["Соглашусь и начну бой","Откажусь от боя на спавне","Нападу первым"],1],
+["Тебя ударили на спавне. Твои действия?",["Ударю в ответ","Не буду драться","Начну массовую драку"],1],
+["Друг просит подраться с ним на спавне.",["Соглашусь","Откажусь от драки на спавне","Позову остальных"],1],
+["Ты видишь драку на спавне.",["Присоединюсь","Не буду вмешиваться в драку и сообщу администрации","Буду провоцировать"],1],
+["Игрок пишет: «Давай подерёмся на спавне».",["Соглашусь","Объясню, что на спавне драться нельзя","Нападу без предупреждения"],1],
+["Твой знакомый начал драку на спавне.",["Помогу ему","Попрошу прекратить и сообщу администрации","Начну вторую драку"],1],
+["Ты случайно ударил игрока на спавне.",["Продолжу бой","Прекращу и не буду драться","Позову друзей"],1],
+["На спавне несколько игроков предлагают PvP.",["Участвую","Откажусь от боя на спавне","Начну атаковать"],1],
+["Игрок провоцирует тебя на спавне.",["Отвечу дракой","Не поддамся на провокацию","Нападу первым"],1],
+["Тебя оскорбили на спавне.",["Начну драку","Не буду решать конфликт дракой","Устрою массовую драку"],1],
+["Ты видишь, что друг дерётся на спавне.",["Поддержу его в бою","Попрошу остановиться","Буду атаковать вместе с ним"],1],
+["Игрок предлагает тебе подраться около спавна.",["Сразу соглашусь","Не начну бой в зоне спавна","Нападу на него"],1],
+["Ты проиграл спор на спавне. Что делать?",["Начать драку","Не драться","Позвать друзей для драки"],1],
+["Игрок случайно задел тебя на спавне.",["Атаковать его","Не начинать драку","Мстить ему"],1],
+["Тебя зовут в командную драку на спавне.",["Участвовать","Отказаться от драки","Начать атаку"],1],
+["Ты заметил игрока, который ищет соперника для драки на спавне.",["Предложить себя","Напомнить о запрете драк на спавне","Начать бой"],1],
+["Друг говорит, что на спавне можно драться.",["Поверю ему","Напомню: на спавне драться запрещено","Начну бой"],1],
+["Ты видишь, что драка начинается на спавне.",["Помогу участникам","Постараюсь остановить конфликт и сообщу администрации","Буду провоцировать"],1],
+["Как правильно вести себя на спавне?",["Драться с игроками","Соблюдать запрет на драки","Провоцировать других"],1]
+];
+
+let currentUser = "";
+
 function show(id){
- document.querySelectorAll('.card').forEach(x=>x.classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
+ ["auth","register","test","application","done"].forEach(x=>
+ document.getElementById(x).classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
 }
-function users(){return JSON.parse(localStorage.getItem('duiduiUsers')||'{}')}
-function registerUser(){
- let n=regNick.value.trim(),p=regPass.value;
- if(!n||!p)return alert('Заполни оба поля!');
- let u=users();
- if(u[n])return alert('Такой ник уже зарегистрирован!');
- u[n]=p;
- localStorage.setItem('duiduiUsers',JSON.stringify(u));
- alert('Аккаунт создан!');
- show('login');
+function showRegister(){show("register")}
+function showAuth(){show("auth")}
+function getUsers(){
+ return JSON.parse(localStorage.getItem("duidui_users")||"{}");
 }
-function loginUser(){
- let n=loginNick.value.trim(),p=loginPass.value;
- if(users()[n]!==p)return alert('Неверный ник или пароль!');
- sessionStorage.setItem('duiduiCurrent',n);
- welcome.textContent='Привет, '+n+'!';
- show('application');
+function register(){
+ let n=document.getElementById("newNick").value.trim();
+ let p=document.getElementById("newPass").value;
+ if(!n||!p)return alert("Заполни оба поля!");
+ let u=getUsers();
+ if(u[n])return alert("Такой ник уже зарегистрирован!");
+ u[n]={password:p,passed:false};
+ localStorage.setItem("duidui_users",JSON.stringify(u));
+ alert("Аккаунт создан! Теперь войди.");
+ showAuth();
+}
+function login(){
+ let n=document.getElementById("nick").value.trim();
+ let p=document.getElementById("pass").value;
+ let u=getUsers();
+ if(!u[n]||u[n].password!==p)return alert("Неверный ник или пароль!");
+ currentUser=n;
+ if(u[n].passed){
+  document.getElementById("appNick").value=n;
+  show("application");
+ }else{
+  makeTest();
+  show("test");
+ }
+}
+function makeTest(){
+ let html="";
+ questions.forEach((q,i)=>{
+  html+=`<div class="question"><b>${i+1}. ${q[0]}</b>`;
+  q[1].forEach((a,j)=>{
+   html+=`<label><input style="width:auto" type="radio" name="q${i}" value="${j}"> ${a}</label>`;
+  });
+  html+="</div>";
+ });
+ document.getElementById("questions").innerHTML=html;
+}
+function checkTest(){
+ let score=0;
+ for(let i=0;i<questions.length;i++){
+  let answer=document.querySelector(`input[name="q${i}"]:checked`);
+  if(!answer)return alert("Ответь на все 20 вопросов!");
+  if(Number(answer.value)===questions[i][2])score++;
+ }
+ let u=getUsers();
+ if(score>=18){
+  u[currentUser].passed=true;
+  localStorage.setItem("duidui_users",JSON.stringify(u));
+  document.getElementById("appNick").value=currentUser;
+  alert("Тест пройден! Результат: "+score+"/20");
+  show("application");
+ }else{
+  document.getElementById("result").textContent=
+  "Не пройдено: "+score+"/20. Нужно минимум 18. Попробуй ещё раз.";
+ }
 }
 function sendApplication(){
- let reason=document.getElementById('reason').value.trim();
- if(!reason)return alert('Напиши причину!');
- let apps=JSON.parse(localStorage.getItem('duiduiApps')||'[]');
- apps.push({nick:sessionStorage.getItem('duiduiCurrent'),role:role.value,reason});
- localStorage.setItem('duiduiApps',JSON.stringify(apps));
- result.textContent='Заявка отправлена!';
+ let role=document.getElementById("role").value;
+ let reason=document.getElementById("reason").value.trim();
+ if(!reason)return alert("Напиши причину подачи заявки!");
+ let apps=JSON.parse(localStorage.getItem("duidui_apps")||"[]");
+ apps.push({nick:currentUser,role:role,reason:reason});
+ localStorage.setItem("duidui_apps",JSON.stringify(apps));
+ show("done");
 }
 function logout(){
- sessionStorage.removeItem('duiduiCurrent');
- show('login');
-}
-for(let i=0;i<35;i++){
- let s=document.createElement('span');
- s.className='snow';s.textContent='❄';
- s.style.left=Math.random()*100+'%';
- s.style.animationDelay=Math.random()*7+'s';
- s.style.fontSize=(10+Math.random()*15)+'px';
- document.body.appendChild(s);
+ currentUser="";
+ show("auth");
 }
 </script>
 </body>
