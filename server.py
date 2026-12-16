@@ -1,63 +1,60 @@
 
 import os
-import requests
+import json
 from flask import Flask, request, jsonify
 from flask_cors import CORS
+from datetime import datetime
 
 app = Flask(__name__)
 
-CORS(app, origins=[
-    "https://turikmain.github.io"
-])
+CORS(app, origins=["https://turikmain.github.io"])
 
-BOT_TOKEN = os.environ.get("BOT_TOKEN")
-ADMIN_ID = os.environ.get("ADMIN_ID")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
+DATA_FILE = "applications.json"
+
+def load_apps():
+    if not os.path.exists(DATA_FILE):
+        return []
+    with open(DATA_FILE, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+def save_apps(apps):
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
+        json.dump(apps, f, ensure_ascii=False, indent=2)
 
 @app.get("/")
 def home():
-    return "DUIDUI SMP Staff Server is running!"
+    return "DUIDUI SMP Server is running!"
 
 @app.post("/api/application")
 def application():
-    if not BOT_TOKEN or not ADMIN_ID:
-        return jsonify({"error": "Server is not configured"}), 500
-
     data = request.get_json(silent=True) or {}
 
-    username = str(data.get("username", ""))[:32]
-    role = str(data.get("role", ""))[:40]
-    score = str(data.get("score", ""))[:10]
-    reason = str(data.get("reason", ""))[:1000]
-    experience = str(data.get("experience", ""))[:1000]
+    app_data = {
+        "username": str(data.get("username", ""))[:32],
+        "role": str(data.get("role", ""))[:40],
+        "score": str(data.get("score", ""))[:10],
+        "reason": str(data.get("reason", ""))[:1000],
+        "experience": str(data.get("experience", ""))[:1000],
+        "date": datetime.now().strftime("%d.%m.%Y %H:%M")
+    }
 
-    if not username or role not in ["Модератор", "Администратор"]:
-        return jsonify({"error": "Invalid application"}), 400
+    if not app_data["username"]:
+        return jsonify({"ok": False}), 400
 
-    message = (
-        "❄️ DUIDUI SMP — НОВАЯ ЗАЯВКА\n\n"
-        f"👤 Ник: {username}\n"
-        f"🛡 Должность: {role}\n"
-        f"📊 Тест: {score}/25\n\n"
-        f"📝 Причина:\n{reason}\n\n"
-        f"⭐ Опыт:\n{experience}"
-    )
+    apps = load_apps()
+    apps.append(app_data)
+    save_apps(apps)
 
-    try:
-        response = requests.post(
-            f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
-            json={
-                "chat_id": ADMIN_ID,
-                "text": message
-            },
-            timeout=15
-        )
-        response.raise_for_status()
-        result = response.json()
+    return jsonify({"ok": True})
 
-        if not result.get("ok"):
-            return jsonify({"error": "Telegram rejected message"}), 502
+@app.get("/api/applications")
+def get_applications():
+    if not ADMIN_PASSWORD:
+        return jsonify({"error": "Server not configured"}), 500
 
-        return jsonify({"ok": True})
+    password = request.headers.get("X-Admin-Password", "")
+    if password != ADMIN_PASSWORD:
+        return jsonify({"error": "Access denied"}), 403
 
-    except requests.RequestException:
-        return jsonify({"error": "Could not send Telegram message"}), 502
+    return jsonify(load_apps())
