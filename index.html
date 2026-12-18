@@ -3,295 +3,295 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DUIDUI SMP | Winter Edition</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUIDUI SMP — Winter Portal</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;color:#edf8ff;font-family:Arial,sans-serif;
- background:linear-gradient(#071525aa,#071525ee),
- url("https://images.unsplash.com/photo-1418985991508-e47386d96a71?q=80&w=1600") center/cover fixed;
- min-height:100vh;overflow-x:hidden
+ margin:0;min-height:100vh;
+ font-family:Arial,sans-serif;
+ color:#edf7ff;
+ background:linear-gradient(180deg,#091827,#19364b,#29495d);
+ overflow-x:hidden;
 }
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
- background:radial-gradient(circle at 50% 20%,#6bbde433,transparent 55%)
+.snow{
+ position:fixed;top:-20px;color:#fff;
+ pointer-events:none;z-index:5;
+ animation:fall linear infinite;
 }
-.snow{position:fixed;top:-10px;color:white;z-index:5;
- animation:fall linear infinite;pointer-events:none;text-shadow:0 0 8px white}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-header{text-align:center;padding:35px 12px 12px;position:relative;z-index:1}
-.logo{font-size:clamp(32px,8vw,55px);font-weight:900;
- color:#dff8ff;text-shadow:0 0 12px #48baff,0 0 35px #168bdc}
-.subtitle{letter-spacing:5px;color:#a9dfff;font-size:12px}
-main{position:relative;z-index:1;width:min(92%,520px);margin:20px auto 60px}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+.mountains{
+ position:fixed;bottom:0;left:0;width:100%;
+ height:170px;opacity:.5;pointer-events:none;
+ background:
+ linear-gradient(135deg,transparent 50%,#c9dce6 51%) 0 0/180px 170px repeat-x,
+ linear-gradient(45deg,transparent 50%,#dceaf1 51%) 0 0/180px 170px repeat-x;
+}
+.page{
+ position:relative;z-index:2;
+ max-width:600px;margin:auto;padding:20px 15px 100px;
+}
+.header{
+ text-align:center;padding:22px 10px;
+ background:linear-gradient(135deg,#ffffff12,#a9d7ed10);
+ border:1px solid #b8d8ed45;
+ border-radius:22px;
+ backdrop-filter:blur(12px);
+}
+.logo{font-size:45px}
+h1{
+ font-size:29px;letter-spacing:3px;
+ margin:8px 0;color:#e1f4ff;
+}
+.subtitle{color:#a9cce0;font-size:13px;letter-spacing:3px}
+.garland{
+ text-align:center;font-size:24px;
+ letter-spacing:8px;margin:15px 0;
+}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:9px;margin:16px 0;
+}
+.stat{
+ background:#d7edff12;border:1px solid #c1e6ff30;
+ padding:13px 5px;text-align:center;
+ border-radius:13px;
+}
+.stat b{display:block;font-size:18px;color:#d4edff}
+.stat span{font-size:10px;color:#adc9dc}
 .panel{
- background:#071b2cdd;border:1px solid #8edaff55;
- border-radius:20px;padding:25px;backdrop-filter:blur(13px);
- box-shadow:0 0 35px #168bdc22, inset 0 0 25px #70cfff0b
+ background:linear-gradient(145deg,#17344aee,#102638f2);
+ border:1px solid #a8d6f044;
+ border-radius:22px;padding:23px;
+ box-shadow:0 15px 40px #0005;
+ margin-top:16px;
 }
-h2{text-align:center;color:#c8edff;margin-top:0}
-p{color:#b8d9ec;line-height:1.5}
-input,textarea,select{
- width:100%;padding:14px;margin:8px 0 14px;
- border:1px solid #579fc4;border-radius:10px;
- background:#061525;color:white;font-size:15px;outline:none
+h2{font-size:22px;color:#d9efff}
+.description{color:#afc8d8;line-height:1.6;font-size:14px}
+input,select{
+ width:100%;padding:15px;margin:9px 0;
+ border:1px solid #9bc5df50;
+ border-radius:12px;background:#e8f4fa;
+ color:#142b3d;font-size:15px;
 }
 button{
- width:100%;padding:14px;margin-top:10px;border:0;border-radius:10px;
- color:#041421;background:linear-gradient(100deg,#a9eaff,#55b8ed);
- font-size:15px;font-weight:bold;cursor:pointer;
- box-shadow:0 0 18px #39baff33;transition:.2s
+ width:100%;padding:15px;margin-top:12px;
+ border:1px solid #c5e8fa50;
+ border-radius:12px;
+ background:linear-gradient(100deg,#527e9a,#8ab8d1);
+ color:white;font-weight:bold;font-size:15px;
+ cursor:pointer;transition:.2s;
 }
-button:hover{filter:brightness(1.12);transform:translateY(-2px)}
-.secondary{background:#173c55;color:#d9f4ff;border:1px solid #6abce4}
-.link{text-align:center;color:#9cdbff;cursor:pointer;margin-top:18px}
-.hidden{display:none!important}
-.small{text-align:center;font-size:12px;color:#789db6}
-.strength{height:7px;border-radius:10px;background:#263b4b;overflow:hidden;margin-top:-8px}
-#strengthBar{height:100%;width:0;background:#ff5555;transition:.3s}
-.progress{height:8px;background:#18364b;border-radius:20px;margin:15px 0}
-#progressBar{height:100%;width:0;background:#73d4ff;border-radius:20px;transition:.3s}
+button:hover{filter:brightness(1.15);transform:translateY(-2px)}
+button:disabled{opacity:.5}
 .option{
- display:block;padding:13px;margin:10px 0;border:1px solid #477c9c;
- border-radius:10px;background:#102b40;cursor:pointer;color:#e3f6ff
+ display:flex;align-items:center;gap:10px;
+ padding:15px;margin:10px 0;
+ border:1px solid #b9d8e62b;
+ border-radius:13px;background:#ffffff0b;
+ cursor:pointer;transition:.2s;
 }
-.option:has(input:checked){border-color:#85dcff;background:#194763}
-.option input{width:auto;margin:0 8px 0 0}
-#question{font-size:18px;font-weight:bold;color:#e6f8ff;line-height:1.45}
-#feedback{text-align:center;margin-top:12px;color:#ffb8a8}
-footer{text-align:center;color:#759db8;font-size:12px;padding:20px}
+.option:hover{background:#8db9d02b}
+.option input{width:18px;margin:0;accent-color:#9ed8f5}
+#test,#result{display:none}
+.progress-info{
+ display:flex;justify-content:space-between;
+ color:#b6d5e7;font-size:12px;margin:15px 0 8px;
+}
+.progress{
+ height:9px;background:#091b29;
+ border-radius:20px;overflow:hidden;
+}
+.bar{
+ height:100%;width:0%;
+ background:linear-gradient(90deg,#7db5d5,#e0f6ff);
+ transition:.4s;
+}
+.question-number{
+ display:inline-block;padding:8px 13px;
+ border-radius:30px;background:#b5e1fa20;
+ color:#c9eaff;font-size:12px;
+}
+.question{line-height:1.5}
+.tree{
+ text-align:center;font-size:65px;
+ filter:drop-shadow(0 0 12px #9bd7ef44);
+ animation:swing 4s ease-in-out infinite;
+}
+@keyframes swing{50%{transform:rotate(3deg)}}
+.badge{
+ text-align:center;padding:12px;
+ border:1px solid #b8d9ed40;
+ border-radius:12px;color:#c5e3f5;
+ margin:12px 0;font-size:13px;
+}
+.footer{text-align:center;color:#9bb9cc;font-size:12px;margin:25px}
+#answers{margin-top:15px}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">❄ DUIDUI SMP ❄</div>
- <div class="subtitle">WINTER EDITION</div>
- <p>Зимний сезон открыт</p>
-</header>
 
-<main>
-<section class="panel" id="login">
- <h2>❄ Вход в аккаунт</h2>
- <input id="loginName" placeholder="Логин">
- <input id="loginPass" type="password" placeholder="Пароль">
- <button onclick="login()">ВОЙТИ</button>
- <div class="link" onclick="show('register')">Нет аккаунта? Регистрация</div>
- <p class="small">DUIDUI SMP • Зимний отбор персонала</p>
-</section>
-
-<section class="panel hidden" id="register">
- <h2>❄ Регистрация</h2>
- <input id="regName" placeholder="Придумай логин">
- <input id="regPass" type="password" placeholder="Придумай пароль" oninput="checkStrength()">
- <div class="strength"><div id="strengthBar"></div></div>
- <p id="strengthText" class="small">Надёжность пароля</p>
- <input id="regAgain" type="password" placeholder="Повтори пароль">
- <button onclick="register()">СОЗДАТЬ АККАУНТ</button>
- <div class="link" onclick="show('login')">Уже есть аккаунт? Войти</div>
-</section>
-
-<section class="panel hidden" id="test">
- <h2>❄ Проверка знаний</h2>
- <p class="small">25 сложных вопросов • Нужно 23 правильных ответа</p>
- <div class="progress"><div id="progressBar"></div></div>
- <p id="counter" class="small"></p>
- <div id="question"></div>
- <div id="answers"></div>
- <p id="feedback"></p>
- <button onclick="nextQuestion()" id="nextBtn">ОТВЕТИТЬ</button>
-</section>
-
-<section class="panel hidden" id="result">
- <h2>Результат теста</h2>
- <p id="resultText" style="text-align:center;font-size:20px"></p>
- <button onclick="show('application')" id="applyBtn">ПОДАТЬ ЗАЯВКУ</button>
- <button class="secondary" onclick="location.reload()">ВЫЙТИ</button>
-</section>
-
-<section class="panel hidden" id="application">
- <h2>❄ Заявка в команду</h2>
- <p>Выбери должность:</p>
- <select id="role">
-  <option value="Модератор">Модератор</option>
-  <option value="Администратор">Администратор</option>
- </select>
- <textarea id="reason" rows="4" placeholder="Почему мы должны выбрать тебя?"></textarea>
- <textarea id="experience" rows="3" placeholder="Твой опыт на серверах и в модерации"></textarea>
- <button onclick="sendApplication()">ОТПРАВИТЬ ЗАЯВКУ</button>
- <p id="applicationStatus" class="small"></p>
-</section>
-</main>
-<footer>❄ DUIDUI SMP • WINTER EDITION ❄</footer>
+<div class="mountains"></div>
 
 <script>
-// Снег
-for(let i=0;i<65;i++){
- let s=document.createElement("div");
- s.className="snow";s.textContent=Math.random()>.5?"❄":"·";
- s.style.left=Math.random()*100+"vw";
- s.style.animationDuration=(5+Math.random()*10)+"s";
+for(let i=0;i<55;i++){
+ const s=document.createElement("div");
+ s.className="snow";
+ s.textContent=Math.random()>.5?"❄":"·";
+ s.style.left=Math.random()*100+"%";
+ s.style.fontSize=(10+Math.random()*16)+"px";
+ s.style.animationDuration=(5+Math.random()*9)+"s";
  s.style.animationDelay=(-Math.random()*12)+"s";
- s.style.fontSize=(8+Math.random()*15)+"px";
  document.body.appendChild(s);
 }
+</script>
 
-function show(id){
- document.querySelectorAll("main section").forEach(x=>x.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
-}
-let currentUser="",questionIndex=0,score=0,selected=null,finished=false;
+<div class="page">
 
-function checkStrength(){
- let p=document.getElementById("regPass").value;
- let bar=document.getElementById("strengthBar");
- let text=document.getElementById("strengthText");
- let level=0;
- if(p.length>=6)level=1;
- if(p.length>=8&&/[a-zа-я]/i.test(p)&&/[0-9]/.test(p))level=2;
- if(p.length>=10&&/[A-ZА-Я]/.test(p)&&/[a-zа-я]/.test(p)&&/[0-9]/.test(p)&&/[^a-zа-я0-9]/i.test(p))level=3;
- bar.style.width=(level*33.33)+"%";
- bar.style.background=["#ff5555","#ffc45b","#65e6a3"][level-1]||"#ff5555";
- text.textContent=["Слабый пароль","Средний пароль","Мощный пароль"][level-1]||"Надёжность пароля";
-}
+<header class="header">
+<div class="garland">✨ 🎄 ✨ 🎄 ✨</div>
+<div class="logo">❄️</div>
+<h1>DUIDUI SMP</h1>
+<div class="subtitle">WINTER EDITION 2026</div>
+<div class="tree">🎄</div>
+<p class="description">Зимний набор персонала открыт</p>
+</header>
 
-function register(){
- let n=document.getElementById("regName").value.trim();
- let p=document.getElementById("regPass").value;
- let a=document.getElementById("regAgain").value;
- if(n.length<3||p.length<6)return alert("Логин — минимум 3 символа, пароль — минимум 6.");
- if(p!==a)return alert("Пароли не совпадают!");
- let users=JSON.parse(localStorage.users||"{}");
- if(users[n])return alert("Такой логин уже занят!");
- users[n]=p;localStorage.users=JSON.stringify(users);
- alert("Аккаунт создан! Теперь войди.");
- show("login");
-}
+<div class="stats">
+<div class="stat"><b>25</b><span>ВОПРОСОВ</span></div>
+<div class="stat"><b>23/25</b><span>ПРОХОДНОЙ</span></div>
+<div class="stat"><b>❄</b><span>WINTER</span></div>
+</div>
 
-function login(){
- let n=document.getElementById("loginName").value.trim();
- let p=document.getElementById("loginPass").value;
- let users=JSON.parse(localStorage.users||"{}");
- if(!users[n]||users[n]!==p)return alert("Неверный логин или пароль!");
- currentUser=n;
- if(localStorage["passed_"+n])show("application");
- else{questionIndex=0;score=0;show("test");renderQuestion();}
-}
+<section class="panel" id="login">
+<h2>🎁 Добро пожаловать!</h2>
+<p class="description">
+Пройди проверку знаний и покажи, что достоин стать частью команды DUIDUI SMP.
+</p>
+<div class="badge">❄ ЗИМНИЙ НАБОР ПЕРСОНАЛА ❄</div>
+<input id="nick" placeholder="Твой Minecraft ник">
+<input id="pass" type="password" placeholder="Придумай пароль">
+<select id="role">
+<option value="Модератор">🛡 Модератор</option>
+<option value="Администратор">👑 Администратор</option>
+</select>
+<button onclick="start()">❄ НАЧАТЬ ИСПЫТАНИЕ</button>
+<p class="description" style="text-align:center">
+Удачи! Внимательно читай каждый вопрос.
+</p>
+</section>
 
-// Вопросы основаны на правилах и ситуациях сервера.
-// Подтверждённое правило: на спавне драться запрещено.
+<section class="panel" id="test">
+<div class="question-number" id="number"></div>
+<div class="progress-info">
+<span>Прогресс теста</span>
+<span id="percent">0%</span>
+</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<h2 class="question" id="question"></h2>
+<div id="answers"></div>
+<button onclick="next()">ПОДТВЕРДИТЬ ОТВЕТ →</button>
+</section>
+
+<section class="panel" id="result">
+<div class="tree">🎄</div>
+<h2 style="text-align:center">Испытание завершено!</h2>
+<div class="badge" id="score"></div>
+<p class="description" id="message"></p>
+<button onclick="location.reload()">ВЕРНУТЬСЯ В МЕНЮ</button>
+</section>
+
+<div class="footer">
+❄ DUIDUI SMP • WINTER 2026 ❄<br>
+Minecraft Community
+</div>
+</div>
+
+<script>
 const questions=[
-["Игрок провоцирует тебя на драку прямо на спавне. Что делать?",["Принять вызов","Не вступать в бой и спокойно сообщить о нарушении","Позвать друзей и напасть"],1],
-["Ты видишь драку на спавне. Участники утверждают, что это шутка. Твои действия?",["Не вмешиваться никогда","Оценить ситуацию, остановить нарушение и разобраться спокойно","Сразу наказать обоих без выяснения"],1],
-["Друг просит тебя разрешить ему подраться на спавне. Что ответишь?",["Для друзей правила не действуют","Разрешу один раз","Правило одинаково для всех"],2],
-["Игрок утверждает, что его ударили первым, поэтому он имеет право драться на спавне. Как поступить?",["Разрешить ответную драку","Объяснить, что запрет действует для всех, и разобраться в конфликте","Наказать только того, кто пожаловался"],1],
-["Ты случайно начал драку на спавне. Как поступишь?",["Скрою это","Прекращу бой и признаю нарушение","Обвиню другого игрока"],1],
-["Два игрока спорят о том, кто начал конфликт. Что важнее всего?",["Личные симпатии","Факты и спокойное выяснение ситуации","Кто громче кричит"],1],
-["Игрок просит тебя наказать другого без доказательств. Твои действия?",["Сразу выдать наказание","Отказать в необоснованном наказании и проверить ситуацию","Наказать обоих"],1],
-["Твой знакомый нарушил запрет на драки у спавна. Что делать?",["Игнорировать, потому что он знакомый","Разобраться по тем же правилам, что и с другими","Предупредить остальных, но не его"],1],
-["После конфликта игрок продолжает провоцировать участников в чате. Что разумнее?",["Начать оскорблять в ответ","Спокойно прекратить перепалку и разобраться по правилам чата","Поддержать конфликт"],1],
-["Игрок говорит, что не знал о запрете драк на спавне. Что делать?",["Считать незнание разрешением","Объяснить правило и действовать по установленной процедуре","Немедленно забанить навсегда"],1],
-["Тебя просят выдать наказание, пока ты сам участвуешь в конфликте. Что делать?",["Наказать оппонента","Сначала выйти из конфликта и передать разбор независимому модератору","Использовать права в свою пользу"],1],
-["Игрок прислал жалобу, но в ней нет времени и описания события. Что попросить?",["Пароль от аккаунта","Подробности ситуации и доступные доказательства","Ничего, сразу наказать"],1],
-["Ты заметил, что жалоба друга противоречит имеющимся фактам. Как поступишь?",["Поддержу друга","Буду опираться на факты, а не отношения","Удалю неудобные доказательства"],1],
-["Игрок утверждает, что драка произошла не на спавне, а рядом. Что нужно выяснить?",["Сразу поверить ему","Точное место события и обстоятельства","Кто популярнее"],1],
-["Ты не уверен, какое наказание предусмотрено за конкретное нарушение. Что делать?",["Придумать наказание","Уточнить правила и обратиться к старшему персоналу","Выдать самое строгое"],1],
-["Игрок просит раскрыть личные данные другого участника конфликта. Как ответить?",["Передать всё, что знаешь","Не раскрывать личные данные и заниматься только ситуацией на сервере","Опубликовать их в чате"],1],
-["Во время разбора конфликта игроки начинают перебивать друг друга. Что делать?",["Выслушать только первого","Дать сторонам высказаться по очереди и проверить факты","Закрыть жалобу без объяснения"],1],
-["Тебе предлагают привилегию за отмену наказания знакомому. Что делать?",["Согласиться","Отказаться и сообщить о попытке давления","Попросить больше"],1],
-["Игрок повторно устраивает драки на спавне после объяснения запрета. Что делать?",["Игнорировать повторение","Зафиксировать повторное нарушение и действовать по правилам сервера","Начать драку самому"],1],
-["Ты обнаружил, что сам неверно разобрал жалобу. Как поступить?",["Скрыть ошибку","Признать ошибку и исправить решение","Обвинить заявителя"],1],
-["Игрок требует немедленно решить жалобу и угрожает жалобой на персонал. Что делать?",["Поддаться давлению","Сохранять спокойствие и провести обычную проверку","Наказать за саму угрозу"],1],
-["Ты видишь спорную ситуацию, но не видел её начала. Как поступить?",["Выдумать недостающие детали","Собрать объяснения и доказательства, не делая поспешных выводов","Наказать первого попавшегося"],1],
-["Модератор просит тебя скрыть нарушение его друга. Что делать?",["Выполнить просьбу","Отказаться от сокрытия и передать информацию ответственному","Удалить жалобу"],1],
-["Игрок утверждает, что запрет на драки не действует во время ивента. Что делать?",["Самостоятельно придумать исключение","Проверить, есть ли официальное исключение в правилах","Разрешить всем драться"],1],
-["Какое качество важнее всего для сотрудника DUIDUI SMP?",["Власть и возможность командовать","Справедливость, выдержка и ответственность","Популярность среди игроков"],1]
+["Игрок нарушает правило сервера?",["Игнорировать","Наказать по правилам","Оскорбить","Выгнать"],1],
+["Что такое метагейминг?",["Информация вне игры","Торговля","Строительство","Общение"],0],
+["Что делать при жалобе?",["Банить","Проверить","Игнорировать","Удалить"],1],
+["Можно использовать права для выгоды?",["Да","Нет","Иногда","Всегда"],1],
+["Что такое гриферство?",["Помощь","Порча построек","Торговля","Исследование"],1],
+["Игрок оскорбляет другого?",["Ответить грубо","Применить правила","Игнорировать","Выдать OP"],1],
+["Нашёл баг?",["Использовать","Продать","Сообщить администрации","Распространить"],2],
+["Можно банить без доказательств?",["Да","Нет","Всегда","Иногда"],1],
+["Что такое спавн?",["Место появления","Магазин","Шахта","Арена"],0],
+["Просят снять наказание?",["Снять","Проверить причину","Попросить деньги","Игнорировать"],1],
+["Что такое PvP?",["Торговля","Бой игроков","Стройка","Обмен"],1],
+["Можно раскрывать данные игроков?",["Да","Нет","Друзьям","В чате"],1],
+["Конфликт двух игроков?",["Поддержать друга","Разобраться честно","Забанить обоих","Уйти"],1],
+["Что такое читерство?",["Запрещённые преимущества","Обычная игра","Стройка","Общение"],0],
+["Нашёл чужой приват?",["Разграбить","Сообщить владельцу","Продать","Сломать"],1],
+["Что важнее модератору?",["Популярность","Справедливость","Друзья","Предметы"],1],
+["Жалоба на твоего друга?",["Закрыть глаза","Проверить","Удалить","Забанить заявителя"],1],
+["Что такое спам?",["Повтор сообщений","Разговор","Торговля","Помощь"],0],
+["Можно передавать аккаунт?",["Да","Если запрещено правилами — нет","Всем","Всегда"],1],
+["Игрок сообщил об ошибке?",["Высмеять","Передать администрации","Заблокировать","Игнорировать"],1],
+["Что такое злоупотребление правами?",["Помощь","Личная выгода","Проверка жалоб","Объяснение"],1],
+["Как общаться с новичком?",["Грубить","Помочь","Игнорировать","Угрожать"],1],
+["Подозрение на чит?",["Сразу банить","Проверить доказательства","Оскорбить","Удалить"],1],
+["Можно менять правила самому?",["Да","Нет без разрешения владельца","Каждый день","Друзьям"],1],
+["Хороший администратор?",["Предвзятый","Честный и ответственный","Агрессивный","Злоупотребляет правами"],1]
 ];
 
-function renderQuestion(){
- selected=null;
- let q=questions[questionIndex];
- document.getElementById("counter").textContent=`ВОПРОС ${questionIndex+1} / 25`;
- document.getElementById("progressBar").style.width=(questionIndex/25*100)+"%";
+let current=0,correct=0,selected=-1;
+
+function start(){
+ let nick=document.getElementById("nick").value.trim();
+ let pass=document.getElementById("pass").value;
+ if(!nick||!pass){alert("Заполни ник и пароль!");return}
+ alert("Демонстрационный вход. Настоящая регистрация пока не подключена. Не используй настоящий пароль.");
+ document.getElementById("login").style.display="none";
+ document.getElementById("test").style.display="block";
+ showQuestion();
+}
+
+function showQuestion(){
+ selected=-1;
+ let q=questions[current];
+ document.getElementById("number").textContent=
+ "❄ ВОПРОС "+(current+1)+" / 25";
  document.getElementById("question").textContent=q[0];
- document.getElementById("feedback").textContent="";
- document.getElementById("answers").innerHTML="";
- q[1].forEach((answer,i)=>{
+ let pct=Math.round(current/25*100);
+ document.getElementById("bar").style.width=pct+"%";
+ document.getElementById("percent").textContent=pct+"%";
+ let area=document.getElementById("answers");
+ area.innerHTML="";
+ q[1].forEach((a,i)=>{
   let label=document.createElement("label");
   label.className="option";
-  label.innerHTML=`<input type="radio" name="answer" value="${i}"> ${answer}`;
-  label.querySelector("input").onchange=()=>selected=i;
-  document.getElementById("answers").appendChild(label);
+  let radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="answer";
+  radio.onchange=()=>selected=i;
+  label.append(radio,document.createTextNode(a));
+  area.appendChild(label);
  });
- document.getElementById("nextBtn").textContent=questionIndex===24?"ЗАВЕРШИТЬ ТЕСТ":"СЛЕДУЮЩИЙ ВОПРОС";
 }
 
-function nextQuestion(){
- if(finished)return;
- if(selected===null)return alert("Выбери один ответ!");
- if(selected===questions[questionIndex][2])score++;
- questionIndex++;
- if(questionIndex<25){renderQuestion();return;}
- finished=true;
- document.getElementById("progressBar").style.width="100%";
- document.getElementById("resultText").textContent=`Твой результат: ${score}/25`;
- if(score>=23){
-  localStorage["passed_"+currentUser]="yes";
-  document.getElementById("applyBtn").classList.remove("hidden");
-  document.getElementById("resultText").textContent+= " — ТЕСТ ПРОЙДЕН! ❄";
- }else{
-  document.getElementById("applyBtn").classList.add("hidden");
-  document.getElementById("resultText").textContent+=" — НЕ ПРОЙДЕН. Нужно минимум 23/25.";
- }
- show("result");
+function next(){
+ if(selected===-1){alert("Выбери ответ!");return}
+ if(selected===questions[current][2])correct++;
+ current++;
+ if(current<questions.length)showQuestion();
+ else finish();
 }
 
-function sendApplication(){
-
-async function sendApplication(){
- let reason = document.getElementById("reason").value.trim();
- let exp = document.getElementById("experience").value.trim();
- let role = document.getElementById("role").value;
-
- if(reason.length < 20 || exp.length < 10){
-   return alert("Напиши подробнее о причине и своём опыте.");
- }
-
- const button = document.querySelector("#application button");
-
- button.disabled = true;
- button.textContent = "ОТПРАВКА...";
-
- try {
-   const response = await fetch(
-     "https://duidui-smp.onrender.com/api/application",
-     {
-       method: "POST",
-       headers: {"Content-Type": "application/json"},
-       body: JSON.stringify({
-         username: currentUser,
-         role: role,
-         score: score,
-         reason: reason,
-         experience: exp
-       })
-     }
-   );
-
-   const result = await response.json();
-
-   if(!response.ok || !result.ok){
-     throw new Error("Ошибка отправки");
-   }
-
-   document.getElementById("applicationStatus").textContent =
-     "❄ Заявка отправлена владельцу в Telegram!";
-
-   button.textContent = "ОТПРАВЛЕНО";
-
- } catch(error) {
-   alert("Не удалось отправить заявку. Попробуй позже.");
-   button.disabled = false;
-   button.textContent = "ОТПРАВИТЬ ЗАЯВКУ";
- }
+function finish(){
+ document.getElementById("test").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("bar").style.width="100%";
+ document.getElementById("score").textContent=
+ "🏆 РЕЗУЛЬТАТ: "+correct+" / 25";
+ document.getElementById("message").textContent=
+ correct>=23
+ ?"Поздравляем! Ты прошёл тест. Обратись к владельцу для дальнейшего рассмотрения заявки."
+ :"Пока не получилось. Для прохождения необходимо набрать 23 балла.";
 }
+</script>
+</body>
+</html>
